@@ -2,6 +2,7 @@ import React from "react";
 import Movies_carousal from "./movies_carousal";
 import Counter from "./counter";
 import Parent from "../hooks/parent";
+import Effect from "../hooks/effect";
 
 export default function Home(){
   return(
@@ -10,6 +11,7 @@ export default function Home(){
       <Movies_carousal />
       <Counter />
       <Parent />
+      <Effect />
     </>
   )
 }
