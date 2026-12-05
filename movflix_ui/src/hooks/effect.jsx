@@ -7,7 +7,7 @@ export default function Effect(){
     useEffect(()=>{
         console.log("check");
         return ()=>{console.log("last")}
-    },[name])
+    },[age])
     return(
         <div className="home">
             <h1>useEffect</h1>

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Theater Name : {{theater}}</h1>
+    <p>Seat No : {{seat}}</p>
+    <p>Movies :</p>
+    {% for movie in movies %}
+        <li>{{movie}}</li>
+    {% endfor %}
+    <p>
+        {% if tickets == 'available' %}
+            Available
+        {% else %}
+            House Full
+        {% endif %}
+    </p>
+{% endblock %}
