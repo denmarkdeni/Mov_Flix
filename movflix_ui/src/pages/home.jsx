@@ -4,11 +4,13 @@ import Counter from "./counter";
 import Parent from "../hooks/parent";
 import Effect from "../hooks/effect";
 import Memo from "../hooks/useMemo";
+import Ref from "../hooks/ref";
 
 export default function Home(){
   return(
     <>
       <Hero />
+      <Ref />
       <Memo />
       <Movies_carousal />
       <Counter />

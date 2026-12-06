@@ -5,6 +5,7 @@ import Home from "./pages/home"
 import {BrowserRouter , Routes , Route} from "react-router-dom"
 import About from "./pages/about"
 import Contact from "./pages/contact"
+import ProductList from "./products/product_list"
 
 function App(){ 
   return (
@@ -14,6 +15,7 @@ function App(){
           <Route path="/" element={<Home/>} />
           <Route path="/about" element={<About/>} />
           <Route path="/contact" element={<Contact/>} />
+          <Route path="/products" element={<ProductList/>} />
       </Routes>
       <Footer />
     </BrowserRouter>
