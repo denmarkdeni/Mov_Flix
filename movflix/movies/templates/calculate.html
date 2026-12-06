@@ -1,0 +1,29 @@
+<h1>Calculator</h1>
+
+<!-- <form method="get">
+    <input type="text" name="num1">
+    <input type="text" name="num2">
+    <button>submit</button>
+</form>  -->
+
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="num1">
+    <input type="text" name="num2">
+    <button>submit</button>
+</form>
+
+<h2>{{answer}}</h2>
+
+get  = used for viewing data
+    not secure 
+    http://127.0.0.1:8000/calculate/?num1=5&num2=10
+    https://www.google.com/search?q=hello+world&oq=hello+world&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIHCAEQABiABDIHCAIQABiABDIHCAMQABiABDIHCAQQABiABDIHCAUQABiABDIHCAYQABiABDIHCAcQABiABDIHCAgQABiABDIHCAkQABiABNIBCDk3ODFqMGo3qAIAsAIA&client=ubuntu-chr&sourceid=chrome&source=chrome.ob&ie=UTF-8
+post = used for sending data
+    secure
+    encryption 
+
+user123 = sadjhf3543iy@#$%  
+space = %20
+
+csrf = cross site request forgery
