@@ -633,3 +633,110 @@
     height: 220px;
   }
 }
+
+/* Page & Card Container */
+.home {
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 32px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #1f2937;
+}
+
+.home h1 {
+  margin: 0 0 24px 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: center;
+  color: #f7f8f8;
+}
+
+/* Form Layout */
+.home form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main Field Labels */
+.home form > label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #9fb7de;
+  margin-top: 14px;
+  margin-bottom: 6px;
+}
+
+/* Text, Number, and Date Inputs */
+.home input[type="text"],
+.home input[type="number"],
+.home input[type="date"] {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  color: #111827;
+  background-color: #f9fafb;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.home input[type="text"]:focus,
+.home input[type="number"]:focus,
+.home input[type="date"]:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Checkbox Styling */
+.home input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #2563eb;
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+
+/* Radio Buttons & Their Inline Labels */
+.home input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #2563eb;
+  cursor: pointer;
+  margin: 6px 0;
+}
+
+/* Targets the labels immediately following each radio button (U, UA, A, S) */
+.home input[type="radio"] + label {
+  display: inline-block;
+  margin: -22px 0 6px 26px; /* Pulls the text beside the radio circle */
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Submit Button */
+.home button {
+  margin-top: 24px;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.home button:hover {
+  background-color: #1d4ed8;
+}
+
+.home button:active {
+  transform: scale(0.99);
+}
