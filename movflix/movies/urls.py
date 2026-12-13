@@ -7,4 +7,5 @@ urlpatterns = [
     path('contact/',views.contact_page,name="contact"),
     path('movies/',views.movies,name="movies"),
     path('calc/',views.calculate,name="calculator"),
+    path('movie/create/form/', views.movie_create_form , name="movie_create"),
 ]

@@ -1,4 +1,5 @@
 from django.shortcuts import render, HttpResponse
+from movies.models import Movie
 
 def home_page(request):
     # return HttpResponse("home page ....!")
@@ -27,3 +28,21 @@ def calculate(request):
     number2 = request.POST.get("num2") or 0
     ans = int(number1) + int(number2)
     return render(request , "calculate.html" , {"answer":ans})
+
+def movie_create_form(request):
+    if request.method == "POST":
+        title = request.POST.get("ttl")
+        rate = request.POST.get("rate")
+        price = request.POST.get("price")
+        release = request.POST.get("release")
+        bb = request.POST.get("bb") == "on"
+        # print(title, rate , price , release , bb)
+        Movie.objects.create(
+            title=title,
+            ratings=rate,
+            price=price,
+            released_at=release,
+            block_buster = bb
+        )   
+        print("movie created")
+    return render(request,"movie/create.html")
