@@ -1,0 +1,77 @@
+ternary 
+
+condition ? true statement : false statement
+
+console.log(true && "hello");
+
+condition && statement
+
+array , map , filter
+
+destructuring
+
+const numbers = [34,45]
+let [a , b] = numbers;
+
+const coin = {type:"gold",value:100}
+let {type , value} = coin;
+
+function func_name(parameter){
+    statement;
+}
+func_name(argument);
+
+let func_name = (parameter) => {statement};
+
+json , JSON.stringify , JSON.parse
+
+fetch(url)
+.then()
+.catch()
+
+async function (){
+   let response = await fetch()
+}
+
+import export 
+
+react 
+
+javascript library 
+
+used by instagram , airbnb , 
+
+component based = reusable , arrange 
+
+virtual dom = very fast performance
+
+big community 
+
+spa = single page application
+
+node js , npm 
+
+steps :
+
+    1. node --version , npm --version
+    2. npm create vite@latest project_ui
+    3. cd project_ui
+    4. npm install 
+    5. npm run dev
+
+node modules = contains all installed packages
+public = public assets
+src = main source coding
+.gitignore = stops unwanted files to upload in github
+index.html = only one html file
+package.json = shows your project/package information
+package-lock.json = shows all packages info
+README.md = github showcase
+vite.config.js = controls usage of third party packages
+.oxlintrc.json = helps to identify the mistakes
+
+jsx = javascript xml 
+
+main.jsx = connects app.jsx and index.html
+app.jsx = actual jsx content 
+app.css = styles app.jsx

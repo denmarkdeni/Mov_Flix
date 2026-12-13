@@ -1,0 +1,32 @@
+models = file that connects with database 
+
+orm = object relation mapper 
+
+class Student:
+    id = integerfield() # optional
+    name = charfield(max_length=50 , null=false)
+    dob = datefield()
+    email = charfield(unique=true)
+    fees = decimalfield(max_digits=8,decimal_digits=2)
+    paid = booleanfield()
+    education = charfield(choices , default="sslc")
+    image = imagefield(upload_to="path")
+    file = filefield(upload_to="path)
+
+class Course:
+    id , name , fees , duration 
+
+class Enrollment:
+    id = primary key
+    student = Foreignkey(Student)
+    course = Foreignkey(Course)
+    enrolled_at = datefield(auto_now=date.now())
+
+class = table
+variables = columns
+object = record
+
+db viewer - extensions 
+
+python manage.py makemigrations 
+python manage.py migrate  

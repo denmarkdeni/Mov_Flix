@@ -1,0 +1,8 @@
+orm 
+
+mvt 
+
+monolithic , microservices
+
+django template language (dtl)
+

@@ -1,0 +1,51 @@
+function 
+
+def func_name(parameter):
+    statements
+
+func_name(argument)
+
+django 
+
+python web framework
+
+open source , versatile , secure , scalable
+
+instagram , flipkar , netflix
+
+sql injection , csrf , xss , click jacking
+
+cross site request forgery
+
+username : 1=1--
+
+password : gopi123
+
+select * from user where username = 1=1-- and password = password;
+
+project creation 
+
+project folder, app folder 
+
+virtual environment
+
+terminal = powershell , command prompt
+
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned
+
+steps: 
+
+    1. python --version | py --version 
+        pip --version 
+    2. create a folder 
+    3. python -m venv folder_name
+    4. folder_name\scripts\activate
+    5. deactivate
+    6. pip install django
+    7. pip list
+    8. django-admin startproject project_name
+    9. cd project_name
+    10. python manage.py startapp app_name
+    11. python manage.py runserver
+
+    

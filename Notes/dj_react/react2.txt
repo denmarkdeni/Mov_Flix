@@ -1,0 +1,21 @@
+react router 
+
+react-router-dom
+
+BrowserRouter , Routes , Route , Link
+
+Hooks :  Special Functions 
+
+used for react features 
+
+useState = stores and manages data
+useEffect 
+useContext , 
+useRef
+useMemo , 
+useCallback , 
+useReducer ,
+useNavigation , 
+useParams 
+
+ 

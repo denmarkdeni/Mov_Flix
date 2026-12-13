@@ -1,0 +1,19 @@
+react , js library
+virtual dom 
+component based , reusable 
+
+npm create vite@latest proj_name
+
+react-router-dom (url - component)
+
+Hooks 
+useState
+props , props drilling
+useContect , createContext
+useEffect 
+useMemo 
+useCallback
+useRef
+useReducer
+useParams
+useNavigation

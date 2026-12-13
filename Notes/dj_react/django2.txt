@@ -1,0 +1,61 @@
+env\scripts\activate
+cd project folder (manage.py)
+python manage.py runserver
+
+built-in features
+
+    admin dashboard
+
+mvt architecture 
+
+models - views - templates
+
+models = database layer
+
+views = logical layer
+
+templates = presentation layer 
+
+database = sql = orm =  python 
+
+ORM = object relational mapper
+
+class       = table
+variables   = columns
+object      = record
+
+request and response lifecycle
+
+client request => web server => gateway =>
+urls => views => models => orm => database 
+=> data => views => client 
+ 
+client = middleware(request , response) = views
+
+folder structure 
+
+manage.py = project's entry point 
+db.sqlite3 = light weight database 
+movflix = project folder
+    pycache/ = temporary files
+    __init__.py = mentions python folder
+    settings.py = configures project
+    urls.py  = connects urls to views
+    wsgi.py = webserver gateway interface 
+    asgi.py = asynchronous gateway interface
+
+movies = app folder 
+    migrations/ = stores changes in models
+    models.py = stores db info
+    views.py = logical layer
+    admin.py = configures admin dashboard
+    apps.py = configures app
+    tests.py = for testing project
+
+steps:
+    register the app name in Installed_apps in setting.py
+    create urls for project and app
+    create urlpatterns in app's urls 
+    create function in views.py 
+    connect the function and url
+    

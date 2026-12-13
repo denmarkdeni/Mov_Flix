@@ -1,0 +1,4 @@
+props 
+
+data passed from parent to child component
+

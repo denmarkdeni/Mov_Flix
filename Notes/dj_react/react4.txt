@@ -1,0 +1,17 @@
+useEffect
+
+manages side effects 
+
+component life cycle 
+
+mount , update , unmount
+
+useEffect(callback , dependancy array)
+
+no array = renders everytime 
+(func)
+empty array = renders on mount or first time
+(func , [])
+variable with array = renders on variables change
+(func , [var1 , var2])
+returned function = runs on unmount 
