@@ -1,0 +1,118 @@
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        background-color: #f0f2f5;
+        padding: 40px 20px;
+        color: #333333;
+    }
+
+    h1 {
+        color: #1a1a2e;
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 28px;
+    }
+
+    .movies-list {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .movie-box {
+        background-color: #ffffff;
+        padding: 22px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        border-top: 4px solid #4f46e5;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .movie-box:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .movie-box h3 {
+        font-size: 18px;
+        color: #1a1a2e;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #eeeeee;
+    }
+
+    .movie-box h3 span {
+        background-color: #eef2ff;
+        color: #4f46e5;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 20px;
+        white-space: nowrap;
+    }
+
+    .movie-box p {
+        font-size: 14px;
+        color: #555555;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .movie-box p span {
+        font-weight: 600;
+        color: #1a1a2e;
+    }
+    .movie-box h3 .red{
+        color: red;
+    }
+    .movie-box h3 .green{
+        color: green;
+    }
+</style>
+
+<h1>Movies List</h1>
+<p><a href="{% url 'movie_create' %}">create</a></p>
+
+<div class="movies-list">
+    {% for movie in movies %}
+        <div class="movie-box">
+            <h3>{{ movie.title }}
+                {% if movie.block_buster == True %} 
+                <span class="green"> 
+                    Block Buster
+                </span>
+                {% else %}
+                <span class="red">
+                    Flop
+                </span>
+                {% endif %}
+            </h3>
+            <p>Ticket Price : <span> {{movie.price}} </span></p>
+            <p>Ratings : <span> {{movie.ratings}} </span></p>
+        </div>
+    {% endfor %}
+</div>
+
+<!-- 
+    Task
+    theater name , location , screen_count , type (ac , non ac , premium),
+    imax boolean
+
+    create form -> db
+    list page 
+-->

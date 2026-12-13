@@ -46,3 +46,7 @@ def movie_create_form(request):
         )   
         print("movie created")
     return render(request,"movie/create.html")
+
+def movies_list(request):
+    movies = Movie.objects.all()
+    return render(request , "movie/list.html" , {"movies":movies})
