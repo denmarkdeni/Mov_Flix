@@ -7,6 +7,7 @@ import About from "./pages/about"
 import Contact from "./pages/contact"
 import ProductList from "./products/product_list"
 import MovieForm from "./pages/movie_form"
+import StoreApi from "./products/store"
 
 function App(){ 
   return (
@@ -18,6 +19,7 @@ function App(){
           <Route path="/contact" element={<Contact/>} />
           <Route path="/products" element={<ProductList/>} />
           <Route path="/movie/form" element={<MovieForm/>} />
+          <Route path="/store/api" element={<StoreApi/>} />
       </Routes>
       <Footer />
     </BrowserRouter>

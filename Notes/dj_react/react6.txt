@@ -1,0 +1,37 @@
+
+fetch (used to api calls)
+
+HTTP VERBS
+
+    GET     = view 
+    POST    = create 
+    PUT     = update full record
+    PATCH   = update partial record
+    DELETE  = delete
+
+STATUS CODE
+
+    200 = ok
+    201 = created
+
+    400 = bad request
+    401 = unauthorised
+    403 = forbidden
+    404 = not found
+
+    500 = internal server error
+
+https://www.amazon.com/products/?category="cotton"&gender="male"
+
+http , https = protocol used for sharing 
+amazon.com = domain name
+www = subdomain
+/products = path
+?key=value = parameters
+
+https://www.amazon.com/s?k=electronics&_encoding=UTF8&content-id=amzn1.sym.e81c9cc9-6179-4538-8ae6-c72e92e6b12f&pd_rd_r=dbf97a80-fb82-4353-aa5f-a2aaab5905b8&pd_rd_w=v5b96&pd_rd_wg=sht4X&pf_rd_p=e81c9cc9-6179-4538-8ae6-c72e92e6b12f&pf_rd_r=0NH35P286TNKG86BFGS3&ref=AIS_WDR_Karu_Card_FallBack_27_CE_S_261203_C
+
+fakestoreapi.com
+
+url -> html web page 
+api url -> data 
