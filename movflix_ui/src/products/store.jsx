@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { Link } from "react-router-dom";
 
 export default function StoreApi(){
     let [products , setProducts] = useState([]);
@@ -20,11 +21,11 @@ export default function StoreApi(){
             <div className="store">
                 {products.map((cur, idx)=>{
                     return (
-                        <div className="box" key={idx}>
+                        <Link className="box" key={idx} to={`/store/api/${cur.id}`}>
                             <img src={cur.image} alt="" />
                             <h3>{cur.title}</h3>
                             <p>{cur.price}</p>
-                        </div>
+                        </Link>
                     )
                 })}
             </div>

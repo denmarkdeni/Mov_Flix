@@ -774,6 +774,7 @@
   padding: 1.25rem;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
 }
 
 .box:hover {
@@ -811,4 +812,112 @@
 
 .box p::before {
   content: "$";
+}
+
+/* Main Product Detail Card */
+.store-product {
+  max-width: 960px;
+  margin: 2.5rem auto;
+  padding: 2rem;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  font-family: system-ui, -apple-system, sans-serif;
+
+  /* Two-column layout: Image on left, details on right */
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  grid-template-areas:
+    "image title"
+    "image price"
+    "image rating"
+    "image desc";
+  column-gap: 2.5rem;
+  row-gap: 0.75rem;
+  align-items: start;
+}
+
+/* Product Image */
+.store-product .img {
+  grid-area: image;
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  background-color: #f9fafb;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+/* Product Title */
+.store-product h1 {
+  grid-area: title;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.3;
+  margin: 0;
+}
+
+/* Price */
+.store-product .price {
+  grid-area: price;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #16a34a;
+  margin: 0.25rem 0;
+}
+
+.store-product .price::before {
+  content: "$";
+}
+
+/* Rating Badge */
+.store-product .rating {
+  grid-area: rating;
+  display: inline-block;
+  width: fit-content;
+  background-color: #fef3c7;
+  color: #92400e;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  margin: 0;
+}
+
+.store-product .rating::before {
+  content: "★ ";
+  color: #f59e0b;
+}
+
+/* Description */
+.store-product .desc {
+  grid-area: desc;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #4b5563;
+  margin: 0.75rem 0 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Stack into a single column on mobile */
+@media (max-width: 768px) {
+  .store-product {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "image"
+      "title"
+      "price"
+      "rating"
+      "desc";
+    padding: 1.25rem;
+    margin: 1rem;
+  }
+
+  .store-product .img {
+    max-height: 300px;
+  }
 }
