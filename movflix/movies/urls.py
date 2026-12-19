@@ -9,4 +9,6 @@ urlpatterns = [
     path('calc/',views.calculate,name="calculator"),
     path('movie/create/form/', views.movie_create_form , name="movie_create"),
     path('movies/list/', views.movies_list , name="movies_list"),
+    path('movie/<int:id>/', views.movie_update_form , name="movie_update"),
+    path('movie/delete/<int:id>/',views.movie_delete , name="movie_delete"),
 ]

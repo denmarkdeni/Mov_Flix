@@ -104,6 +104,10 @@
             </h3>
             <p>Ticket Price : <span> {{movie.price}} </span></p>
             <p>Ratings : <span> {{movie.ratings}} </span></p>
+            <div class="action-btns">
+                <a href="{% url 'movie_update' movie.id %}">update</a>
+                <a href="{% url 'movie_delete' movie.id %}">delete</a>
+            </div>
         </div>
     {% endfor %}
 </div>

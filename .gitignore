@@ -5,3 +5,4 @@ migrations/
 
 media/
 py_files/
+send_git.sh

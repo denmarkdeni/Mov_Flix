@@ -1,0 +1,9 @@
+
+<h1>Confirmation for Deletion of {{movie.title}}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <button>Delete</button>
+</form>
+
+<a href="{% url 'movies_list' %}">Back</a>

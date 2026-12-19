@@ -1,4 +1,4 @@
-from django.shortcuts import render, HttpResponse
+from django.shortcuts import render, HttpResponse, redirect
 from movies.models import Movie
 
 def home_page(request):
@@ -50,3 +50,23 @@ def movie_create_form(request):
 def movies_list(request):
     movies = Movie.objects.all()
     return render(request , "movie/list.html" , {"movies":movies})
+
+def movie_update_form(request, id):
+    movie = Movie.objects.get(pk=id)
+    if request.method == "POST":
+        movie.title = request.POST.get("ttl")
+        movie.ratings = request.POST.get("rate")
+        movie.price = request.POST.get("price")
+        movie.released_at = request.POST.get("release")
+        movie.block_buster = request.POST.get("bb") == "on"
+        movie.save()
+        print("movie updated")
+        return redirect("movies_list")
+    return render(request,"movie/update.html",{"movie":movie})
+
+def movie_delete(request , id):
+    movie = Movie.objects.get(pk=id)
+    if request.method == "POST":
+        movie.delete()
+        return redirect("movies_list")
+    return render(request , "movie/delete.html" , {"movie":movie})
