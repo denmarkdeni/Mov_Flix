@@ -6,3 +6,4 @@ class Movie(models.Model):
     price = models.DecimalField(max_digits=6,decimal_places=2)
     released_at = models.DateField()
     block_buster = models.BooleanField(default=False)
+    image = models.ImageField(upload_to="movies/")

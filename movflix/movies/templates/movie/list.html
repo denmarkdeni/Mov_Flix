@@ -83,6 +83,33 @@
     .movie-box h3 .green{
         color: green;
     }
+    .img {
+  width: 220px;             /* Set a fixed width for cards, or use 100% inside a grid */
+  aspect-ratio: 2 / 3;      /* Standard movie poster ratio (height is 1.5x width) */
+  overflow: hidden;         /* Clips anything outside the rounded corners */
+  border-radius: 10px;
+  background-color: #1f2937;/* Fallback background if image is missing or loading */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;           /* Styles the "no image" alt text if image fails */
+  font-size: 0.9rem;
+}
+
+.img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;        /* Fills the container cleanly without stretching */
+  display: block;           /* Removes extra bottom whitespace under inline images */
+  transition: transform 0.3s ease;
+}
+
+/* Optional subtle zoom effect on hover */
+.img:hover img {
+  transform: scale(1.05);
+}
+
 </style>
 
 <h1>Movies List</h1>
@@ -91,6 +118,9 @@
 <div class="movies-list">
     {% for movie in movies %}
         <div class="movie-box">
+            <div class="img">
+                <img src="{{movie.image.url}}" alt="no image">
+            </div>
             <h3>{{ movie.title }}
                 {% if movie.block_buster == True %} 
                 <span class="green"> 

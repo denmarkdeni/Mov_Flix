@@ -36,13 +36,15 @@ def movie_create_form(request):
         price = request.POST.get("price")
         release = request.POST.get("release")
         bb = request.POST.get("bb") == "on"
+        img = request.FILES.get("img")
         # print(title, rate , price , release , bb)
         Movie.objects.create(
             title=title,
             ratings=rate,
             price=price,
             released_at=release,
-            block_buster = bb
+            block_buster = bb,
+            image=img
         )   
         print("movie created")
     return render(request,"movie/create.html")
@@ -59,6 +61,9 @@ def movie_update_form(request, id):
         movie.price = request.POST.get("price")
         movie.released_at = request.POST.get("release")
         movie.block_buster = request.POST.get("bb") == "on"
+        img = request.FILES.get("img")
+        if img:
+            movie.image = img
         movie.save()
         print("movie updated")
         return redirect("movies_list")

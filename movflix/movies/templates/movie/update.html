@@ -88,7 +88,7 @@
 
 <h1>Movie Updation Form</h1>
 
-<form method="post">
+<form method="post" enctype="multipart/form-data">
     {% csrf_token %}
     <label for="ttl">Title : </label>
     <input type="text" name="ttl" id="ttl" value="{{movie.title}}">
@@ -100,5 +100,10 @@
     <input type="date" name="release" value="{{movie.released_at | date:'Y-m-d' }}">
     <label for="bb">Block Buster : </label>
     <input type="checkbox" name="bb" id="bb" {% if movie.block_buster %} checked {% endif %}>
+    <label for="img">Image : </label>
+    <input type="file" id="img" name="img">
+    <p>{{movie.image.url}}</p>
     <button>Update Movie</button>
 </form>
+
+<img src="{{movie.image.url}}" alt="no image">

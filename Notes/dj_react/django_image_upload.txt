@@ -1,0 +1,33 @@
+
+image uploading steps 
+
+1. pip install pillow 
+
+models :
+
+2. ImageField(upload_to="path/file.ext")
+3. FileField(upload_to="path")
+
+templates (html):
+
+3. input type="file"
+4. form enctype="multipart/formdata"
+
+views :
+
+5. request.FILES.get("img_name")
+
+settings.py :
+
+6. MEDIA_URL = "media"
+7. MEDIA_ROOT = BASE_DIR / "media"
+
+urls.py (projects):
+
+from django.conf import settings
+from django.conf.urls.static import static
+
+8. urlpatterns += static(
+    settings.MEDIA_URL ,
+    document_root=settings.MEDIA_ROOT
+)

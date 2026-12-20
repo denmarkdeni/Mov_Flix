@@ -88,7 +88,7 @@
 
 <h1>Movie Creation Form</h1>
 
-<form method="post">
+<form method="post" enctype="multipart/form-data">
     {% csrf_token %}
     <label for="ttl">Title : </label>
     <input type="text" name="ttl" id="ttl">
@@ -100,5 +100,7 @@
     <input type="date" name="release">
     <label for="bb">Block Buster : </label>
     <input type="checkbox" name="bb" id="bb">
+    <label for="img">Image : </label>
+    <input type="file" id="img" name="img">
     <button>Create Movie</button>
 </form>
