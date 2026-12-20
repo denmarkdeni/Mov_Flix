@@ -1,6 +1,7 @@
 from django.shortcuts import render, HttpResponse, redirect
 from movies.models import Movie
 from django.contrib.auth.models import User
+from django.contrib.auth import authenticate , login, logout
 
 def home_page(request):
     # return HttpResponse("home page ....!")
@@ -101,4 +102,12 @@ def sign_up(request):
     return render(request , "auth/reg.html")
 
 def sign_in(request):
+    if request.method == "POST":
+        usr = request.POST.get("username")
+        pwd = request.POST.get("password")
+        user = authenticate(username=usr,password=pwd)
+        if user:
+            print("login success")
+        else:
+            print("invalid credentials")
     return render(request , "auth/login.html")

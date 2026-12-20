@@ -41,3 +41,17 @@ User
 
 hashing , encrytion(key)
 
+Task 1 
+
+Create Snacks Model
+    1. name(text)
+    2. price(number)
+    3. quantity(number)
+    4. combo_offer(boolean)
+    5. image(image)
+
+Task 2 
+
+Register page , Login Page 
+login => username , password correct => success
+else => invalid credential
