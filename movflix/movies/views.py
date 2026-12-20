@@ -1,5 +1,6 @@
 from django.shortcuts import render, HttpResponse, redirect
 from movies.models import Movie
+from django.contrib.auth.models import User
 
 def home_page(request):
     # return HttpResponse("home page ....!")
@@ -75,3 +76,29 @@ def movie_delete(request , id):
         movie.delete()
         return redirect("movies_list")
     return render(request , "movie/delete.html" , {"movie":movie})
+
+import json
+
+def sign_up(request):
+    if request.method == "POST":
+        data = json.loads(request.body)
+        fullname = data.get('fullname')
+        email = data.get('email')
+        username = data.get('username')
+        password = data.get('password')
+
+        if User.objects.filter(username=username).exists():
+            print("username already exist")
+
+        User.objects.create_user(
+            last_name=fullname,
+            email=email,
+            username=username,
+            password=password
+        )
+        print("registered successfully")
+        return redirect("sign_in")
+    return render(request , "auth/reg.html")
+
+def sign_in(request):
+    return render(request , "auth/login.html")

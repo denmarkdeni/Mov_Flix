@@ -31,3 +31,13 @@ from django.conf.urls.static import static
     settings.MEDIA_URL ,
     document_root=settings.MEDIA_ROOT
 )
+
+
+Authentication vs Authorisation
+
+register , login 
+
+User
+
+hashing , encrytion(key)
+

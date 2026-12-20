@@ -1,0 +1,67 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+
+<h1>Register</h1>
+<form id="registerForm" method="post">
+  {% csrf_token %}
+  <label>Name : </label>
+  <input type="text" name="fullname" required>
+
+  <label>Email : </label>
+  <input type="email" name="email" required>
+
+  <label>Username : </label>
+  <input type="text" name="username" required>
+
+  <label>Password : </label>
+  <input type="password" name="password" required>
+
+  <label>Confirm Password : </label>
+  <input type="password" name="confirm" required>
+
+  <button type="submit">Register</button>
+  <p class="error" style="color: red;"></p>
+</form>
+
+<script>
+  document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const errorEl = document.querySelector(".error");
+    errorEl.innerText = "";
+
+    const fullname = document.querySelector('input[name="fullname"]').value;
+    const email = document.querySelector('input[name="email"]').value;
+    const username = document.querySelector('input[name="username"]').value;
+    const p1 = document.querySelector('input[name="password"]').value;
+    const p2 = document.querySelector('input[name="confirm"]').value;
+    const csrfToken = document.querySelector('input[name="csrfmiddlewaretoken"]').value;
+
+    if (p1 !== p2) {
+      errorEl.innerText = "Password mismatched";
+      return;
+    }
+
+    fetch('/sign/up/', {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": csrfToken
+      },
+      body: JSON.stringify({
+        fullname: fullname,
+        email: email,
+        username: username,
+        password: p1
+      })
+    })
+    .then(res => console.log(res))
+    // .then(data => {
+    //   console.log("Success:", data);
+    // })
+    .catch(err => {
+      console.error("Error:", err);
+    });
+  });
+</script>

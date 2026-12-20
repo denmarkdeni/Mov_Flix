@@ -11,4 +11,8 @@ urlpatterns = [
     path('movies/list/', views.movies_list , name="movies_list"),
     path('movie/<int:id>/', views.movie_update_form , name="movie_update"),
     path('movie/delete/<int:id>/',views.movie_delete , name="movie_delete"),
+
+    # auth
+    path('sign/up/',views.sign_up , name="sign_up"),
+    path('sign/in/',views.sign_in , name="sign_in"),
 ]
