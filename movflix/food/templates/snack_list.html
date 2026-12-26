@@ -1,0 +1,180 @@
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 40px 20px;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Page Heading */
+  h1 {
+    color: #2c3e50;
+    font-size: 32px;
+    margin: 0 0 15px 0;
+  }
+
+  /* "Add Snack" Button Link */
+  body > a {
+    display: inline-block;
+    background-color: #ff6b35;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 30px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+  }
+
+  body > a:hover {
+    background-color: #e85a25;
+    transform: translateY(-1px);
+  }
+
+  /* Grid Container for Cards */
+  .snack-menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+    width: 100%;
+    max-width: 1100px;
+  }
+
+  /* Individual Snack Card */
+  .snack-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-top: 5px solid #ccc;
+  }
+
+  .snack-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Veg vs Non-Veg Indicator */
+  .snack-card.green {
+    border-top-color: #28a745;
+  }
+
+  .snack-card.red {
+    border-top-color: #dc3545;
+  }
+
+  /* Snack Image */
+  .snack-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    background-color: #eaeaea;
+  }
+
+  /* Card Text Content */
+  .details {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .details h3 {
+    margin: 0 0 8px 0;
+    font-size: 20px;
+    color: #2c3e50;
+    text-transform: capitalize;
+  }
+
+  /* Price */
+  .details p:first-of-type {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ff6b35;
+    margin: 0 0 8px 0;
+  }
+
+  .details p:first-of-type::before {
+    content: "₹";
+  }
+
+  /* Availability Status */
+  .details p:last-of-type {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #555;
+    margin: 0 0 16px 0;
+  }
+
+  /* ISO Document Link */
+  .details a {
+    margin-top: auto;
+    display: inline-block;
+    text-align: center;
+    padding: 8px 12px;
+    border: 1px solid #2c3e50;
+    color: #2c3e50;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: capitalize;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .details a:hover {
+    background-color: #2c3e50;
+    color: #ffffff;
+  }
+
+  /* Django Messages Alert */
+  body > p {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    padding: 12px 20px;
+    border-radius: 6px;
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+</style>
+
+<h1>Snacks</h1>
+
+{% for message in messages %}
+    <p>{{message}}</p>
+{% endfor %}
+
+<a href="{% url 'add_snack' %}">Add Snack</a>
+
+<div class="snack-menu">
+    {% for snack in snacks %}
+        <div class="snack-card {% if snack.kind == 'veg' %} green {% else %} red {% endif %}">
+            <img src="{{ snack.image.url }}" alt="">
+            <div class="details">
+                <h3>{{snack.name}}</h3>
+                <p>{{snack.price}}</p>
+                <p>{% if snack.available %} available {% else %} no stock {% endif %}</p>
+                <a href="{{ snack.iso.url }}">view iso document</a>
+            </div>
+        </div>
+    {% endfor %}
+</div>
