@@ -6,5 +6,8 @@ urlpatterns = [
     path("list/",views.snack_list , name="snack_list"),
     path("update/<int:id>/",views.update_snack , name="update_snack"),
     path("delete/<int:id>/",views.delete_snack , name="delete_snack"),
+
+    path('api/snacks/',views.api_snacks_list),
+    path('api/snacks/<int:id>/',views.api_snack),
 ]
 

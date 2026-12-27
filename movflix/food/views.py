@@ -41,3 +41,20 @@ def delete_snack(request , id):
     snack.delete()
     messages.success(request , f"{snack.name} deleted")
     return redirect("snack_list")
+
+from rest_framework.response import Response
+from rest_framework.decorators import api_view
+from .serializers import SnackSerializer
+
+@api_view(["GET"])
+def api_snacks_list(request):
+    # data = {"name":"apple","price":70000}
+    snacks = Snack.objects.all()
+    res = SnackSerializer(snacks , many=True)
+    return Response(res.data)
+
+@api_view(["GET"])
+def api_snack(request , id):
+    snack = Snack.objects.get(pk=id)
+    res = SnackSerializer(snack)
+    return Response(res.data)

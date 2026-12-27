@@ -7,7 +7,8 @@ export default function StoreProduct(){
     let {id} = useParams();
 
     const fetchProduct = async () => {
-        let response = await fetch(`https://fakestoreapi.com/products/${id}`);
+        // let response = await fetch(`https://fakestoreapi.com/products/${id}`);
+        let response = await fetch(`http://127.0.0.1:8000/food/api/snacks/${id}/`);
         let data = await response.json();
         setProduct(data);
     };
@@ -16,11 +17,11 @@ export default function StoreProduct(){
 
     return(
         <div className="store-product">
-            <h1>{product.title}</h1>
-            <img src={product.image} alt="" className="img" />
+            <h1>{product.name}</h1>
+            <img src={`http://127.0.0.1:8000/${product.image}`} alt="" className="img" />
             <p className="price">{product.price}</p>
-            <p className="desc">{product.description}</p>
-            <p className="rating">{product.rating?.rate}</p>
+            <p className="desc">{product.available}</p>
+            <a className="rating" href={`http://127.0.0.1:8000${product.iso}`}>{product.iso}</a>
         </div>
     )
 }
