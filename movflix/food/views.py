@@ -20,3 +20,24 @@ def add_snack(request):
 def snack_list(request):
     snacks = Snack.objects.all()
     return render(request , "snack_list.html" , {"snacks":snacks})
+
+def update_snack(request, id):
+    snack = Snack.objects.get(pk=id)
+    form = SnackForm(instance=snack)
+    if request.method == "POST":
+        form = SnackForm(request.POST, request.FILES , instance=snack)
+        if form.is_valid():
+            form.save()
+            print("snack updated")
+            messages.success(request , "Snack updated successfully")
+            return redirect("snack_list")
+        else:
+            print("snack is not updated")
+            messages.error(request , "Snack details are not valid")
+    return render(request,"snack_update.html",{'form':form})
+
+def delete_snack(request , id):
+    snack = Snack.objects.get(pk=id)
+    snack.delete()
+    messages.success(request , f"{snack.name} deleted")
+    return redirect("snack_list")
