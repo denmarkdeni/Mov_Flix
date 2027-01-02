@@ -9,5 +9,8 @@ urlpatterns = [
 
     path('api/snacks/',views.api_snacks_list),
     path('api/snacks/<int:id>/',views.api_snack),
+    path('api/add-snack/' , views.api_add_snack),
+    path('api/update-snack/<int:pk>/' , views.api_update_snack),
+    path('api/delete-snack/<int:pk>/' , views.api_delete_snack),
 ]
 

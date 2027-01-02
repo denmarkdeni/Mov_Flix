@@ -45,11 +45,13 @@ def delete_snack(request , id):
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
 from .serializers import SnackSerializer
+from rest_framework import status
 
 @api_view(["GET"])
 def api_snacks_list(request):
     # data = {"name":"apple","price":70000}
     snacks = Snack.objects.all()
+    print(snacks)
     res = SnackSerializer(snacks , many=True)
     return Response(res.data)
 
@@ -58,3 +60,34 @@ def api_snack(request , id):
     snack = Snack.objects.get(pk=id)
     res = SnackSerializer(snack)
     return Response(res.data)
+
+@api_view(["POST"])
+def api_add_snack(request):
+    try:
+        snack_object = SnackSerializer(data = request.data)
+        if snack_object.is_valid():
+            snack_object.save()
+            return Response(snack_object.data , status = status.HTTP_201_CREATED)
+        else:
+            return Response(snack_object.errors , status = status.HTTP_400_BAD_REQUEST)
+    except Exception as e:
+        return Response({"error" : e})
+
+@api_view(["PUT","PATCH"])
+def api_update_snack(request , pk):
+    snack = Snack.objects.get(id=pk)
+    snack_object = SnackSerializer(snack , data = request.data , partial = True)
+    if snack_object.is_valid():
+        snack_object.save()
+        return Response(snack_object.data , status=status.HTTP_201_CREATED)
+    else:
+        return Response(snack_object.errors , status=status.HTTP_400_BAD_REQUEST)
+
+@api_view(["DELETE"])
+def api_delete_snack(request , pk):
+    try:
+        snack = Snack.objects.get(id = pk)
+        snack.delete()
+        return Response({"message":"snack deleted"})
+    except Exception as e:
+        return Response({"error" : f"{e}"})
