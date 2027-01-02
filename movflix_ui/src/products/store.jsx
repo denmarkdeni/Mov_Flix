@@ -19,6 +19,7 @@ export default function StoreApi(){
     return(
         <div className="api_store">
             <h1>fake store check</h1>
+            <Link to="/store/api/add/">Add Product</Link>
             <div className="store">
                 {products.map((cur, idx)=>{
                     return (

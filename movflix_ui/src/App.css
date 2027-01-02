@@ -719,6 +719,11 @@
   cursor: pointer;
 }
 
+.home input[type="file"]{
+  background-color: #1d4ed8;
+  color: white;
+} 
+
 /* Submit Button */
 .home button {
   margin-top: 24px;
